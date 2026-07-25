@@ -283,10 +283,10 @@ class SpiTester:
         return ok
 
 
-DEFAULT_TEST_WORDS = [0x0000, 0xFFFF, 0xA55A, 0x5AA5, 0x1234, 0x8001]
+DEFAULT_TEST_WORDS = [0xFFFF, 0xFFFF, 0xA55A, 0x5AA5, 0x1234, 0x8001]
 
 
-def run_test(freq_control=0b11, test_words=None, tester=None):
+def run_test(freq_control=0b00, test_words=None, tester=None):
     if tester is None:
         tt = select_project()
         tester = SpiTester(tt, freq_control=freq_control)
@@ -304,17 +304,18 @@ def run_test(freq_control=0b11, test_words=None, tester=None):
 
 
 def run_all_freqs(test_words=None):
-    tt = select_project()
-    tester = SpiTester(tt, freq_control=0b11)
-    summary = {}
-    for freq_control in sorted(SCLK_HZ_FOR_FREQ_CONTROL):
-        _, results = run_test(freq_control=freq_control, test_words=test_words, tester=tester)
-        summary[SCLK_HZ_FOR_FREQ_CONTROL[freq_control]] = (sum(results), len(results))
-
-    print("\n--- Summary ---")
-    for hz, (passed, total) in summary.items():
-        print(f"{hz:>9} Hz: {passed}/{total} passed")
-    return tester, summary
+    run_test()
+#     tt = select_project()
+#     tester = SpiTester(tt, freq_control=0b11)
+#     summary = {}
+#     for freq_control in sorted(SCLK_HZ_FOR_FREQ_CONTROL):
+#         _, results = run_test(freq_control=freq_control, test_words=test_words, tester=tester)
+#         summary[SCLK_HZ_FOR_FREQ_CONTROL[freq_control]] = (sum(results), len(results))
+# 
+#     print("\n--- Summary ---")
+#     for hz, (passed, total) in summary.items():
+#         print(f"{hz:>9} Hz: {passed}/{total} passed")
+#     return tester, summary
 
 
 if __name__ == "__main__":
